@@ -63,11 +63,10 @@ export const BirdFlockCanvas: React.FC = () => {
     for (let i = 0; i < boidCount; i++) {
       const size = 1.0 + Math.random() * 1.5;
       // Whisper-quiet ambient opacity so dots float gracefully as texture without competing with text
-      const alpha = 0.08 + Math.random() * 0.14;
+      const alpha = 0.1 + Math.random() * 0.14;
       const shades = [
-        'rgba(74, 65, 60,',
-        'rgba(116, 104, 96,',
-        'rgba(187, 108, 67,',
+        'rgba(255, 255, 255,',
+        'rgba(243, 239, 234,',
         'rgba(200, 144, 109,',
         'rgba(204, 180, 153,'
       ];

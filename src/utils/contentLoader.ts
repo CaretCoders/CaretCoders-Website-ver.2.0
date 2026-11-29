@@ -22,36 +22,6 @@ export function loadClients(): ClientEntry[] {
     }
   }
 
-  // Pre-seeded baseline fallback if no CMS files yet
-  if (loadedClients.length === 0) {
-    return [
-      {
-        id: 'agrotech-systems',
-        name: 'AgriCore Technologies',
-        category: 'IoT & Telemetry',
-        description: 'Architected low-latency sensor telemetry pipelines handling 4.2M daily agricultural metric data points with edge validation and automated fault alerts.',
-        websiteUrl: 'https://agricore.io',
-        featured: true
-      },
-      {
-        id: 'cloudscale-infra',
-        name: 'CloudScale Grid',
-        category: 'Cloud Architecture',
-        description: 'Engineered multi-region failover topology and zero-downtime database replication reducing global p99 query latency from 320ms to 42ms.',
-        websiteUrl: 'https://cloudscale.net',
-        featured: true
-      },
-      {
-        id: 'detailmint-studios',
-        name: 'DetailMint Visuals',
-        category: 'Developer Tooling',
-        description: 'Constructed high-speed browser-based asset optimization engine delivering automated lossless SVG compression and component scaffolding for product teams.',
-        websiteUrl: 'https://detailmint.com',
-        featured: true
-      }
-    ];
-  }
-
   return loadedClients;
 }
 

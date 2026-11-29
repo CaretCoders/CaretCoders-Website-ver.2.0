@@ -28,10 +28,8 @@ export const storyLevelsData: StoryLevel[] = [
   {
     level: 'LEVEL 01',
     badge: 'PRESS START',
-    title: 'Caretcoders Initialized',
-    date: '23 July 2025',
+    title: '',
     description: 'What began as client work soon became something bigger. Rahil realized that creating impactful software requires a collaborative community of innovators who work together to solve real-world problems through creativity, critical thinking, and disciplined execution.',
-    achievement: 'Caretcoders Initialized',
     type: 'start'
   },
   {
@@ -40,17 +38,15 @@ export const storyLevelsData: StoryLevel[] = [
     title: 'Finding the First Mission',
     subtitle: 'DetailMint Discovery',
     description: 'Before Caretcoders, Rahil worked as an accountant in a car detailing company. Conversations with owners and technicians exposed everyday operational struggles that software could solve. That observation became the first mission: DetailMint. Not an idea born in a meeting room—but from listening to people doing real work.',
-    achievement: 'Problem Discovered',
     xp: '+250 XP',
     type: 'side-quest'
   },
   {
     level: 'LEVEL 03',
     badge: 'PARTY ASSEMBLED',
-    title: 'The Party Grows',
+    title: '',
     subtitle: 'Great adventures aren’t played solo. As the vision grew, so did the team.',
     description: 'Different paths. One mission. Bringing together expertise across software development, robotics, architecture, geoinformatics, and machine learning.',
-    achievement: 'The Party Grows',
     type: 'party'
   },
   {
@@ -68,7 +64,6 @@ export const storyLevelsData: StoryLevel[] = [
     title: 'Chemical-Reduced Precision Farming',
     subtitle: 'Expanding Vision Beyond Software',
     description: 'Every setback unlocked a new direction. Rather than giving up, Caretcoders expanded its vision beyond software. Today, the team is researching and developing a Chemical-Reduced Precision Farming Initiative, combining technology, research, and innovation to help address one of humanity’s oldest challenges—how to grow more while using fewer chemicals.',
-    achievement: 'New Mission Accepted',
     type: 'new-quest'
   }
 ];
@@ -113,22 +108,6 @@ export const partyMembersData: PartyMember[] = [
       'Sustainable Urban Analytics'
     ],
     funFact: 'Bridges spatial geographical telemetry and architectural design thinking into scalable software solutions.'
-  },
-  {
-    name: 'Arin Mudgal',
-    role: 'AI & ML Engineer (Backend-Focused)',
-    designation: 'AI & ML Engineer (Backend-Focused)',
-    specialization: 'AI & ML Engineer (Backend-Focused)',
-    education: [
-      'Bachelor of Technology (B.Tech) – Lovely Professional University'
-    ],
-    interests: [
-      'Tea & Caffeine',
-      'Dancer',
-      'Loves Camping',
-      'Exploring New Technologies'
-    ],
-    funFact: 'A tea enthusiast with a sharp hairstyle, he starts each day with style and caffeine'
   }
 ];
 
@@ -141,8 +120,8 @@ export const finalMissionData = {
 export const milestonesData: Milestone[] = [
   {
     year: '2025',
-    quarter: '23 July',
-    title: 'Level 01: Caretcoders Initialized',
+    quarter: 'Start',
+    title: 'Level 01: Inception',
     description: 'Founded by Rahil Shrivas as a collaborative community of innovators solving real-world challenges.',
     type: 'Company',
     completed: true
@@ -159,7 +138,7 @@ export const milestonesData: Milestone[] = [
     year: '2026',
     quarter: 'Party Assembled',
     title: 'Level 03: Team Guild Assembled',
-    description: 'Rahil Shrivas, Harepriya A G, Garnisha Shree, and Arin Mudgal form the multidisciplinary core team.',
+    description: 'Rahil Shrivas, Harepriya A G, and Garnisha Shree form the multidisciplinary core team.',
     type: 'Achievement',
     completed: true
   },

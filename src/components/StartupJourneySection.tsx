@@ -2,21 +2,10 @@ import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { storyLevelsData, partyMembersData, StoryLevel } from '../data/journey';
-import { Calendar, ChevronRight, X, Award, Check } from 'lucide-react';
+import { ChevronRight, X } from 'lucide-react';
 
 export const StartupJourneySection: React.FC = () => {
   const [selectedStory, setSelectedStory] = useState<StoryLevel | null>(null);
-
-  const formatPhaseLabel = (level: string) => {
-    switch (level) {
-      case 'LEVEL 01': return 'Phase 01 · Inception';
-      case 'LEVEL 02': return 'Phase 02 · Field Research';
-      case 'LEVEL 03': return 'Phase 03 · Team Assembly';
-      case 'LEVEL 04': return 'Phase 04 · Market Validation';
-      case 'LEVEL 05': return 'Phase 05 · Venture Expansion';
-      default: return level;
-    }
-  };
 
   return (
     <section id="journey" className="py-20 sm:py-28 bg-[#EBEFEE] border-b border-[#DED8D0]">
@@ -25,9 +14,6 @@ export const StartupJourneySection: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#DED8D0]">
           <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
-              04 · Venture Chronicle
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#4A413C]">
               Origins & Verified Milestones
             </h2>
@@ -53,28 +39,20 @@ export const StartupJourneySection: React.FC = () => {
               <div className="absolute -left-[31px] sm:-left-[47px] top-4 w-3.5 h-3.5 bg-white border-2 border-[#BB6C43] rounded-full group-hover:scale-125 transition-transform shadow-sm" />
 
               <div className="studio-surface rounded-lg p-6 sm:p-8 space-y-4">
-                <div className="flex flex-wrap items-center justify-between text-xs font-mono text-[#948880] border-b border-[#DED8D0] pb-3 gap-2">
-                  <div className="flex items-center space-x-2">
-                    <span className="font-semibold text-[#C8906D]">{formatPhaseLabel(story.level)}</span>
+                {(story.title || story.subtitle) && (
+                  <div className="space-y-1">
+                    {story.title && (
+                      <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#4A413C] group-hover:text-[#BB6C43] transition-colors">
+                        {story.title}
+                      </h3>
+                    )}
+                    {story.subtitle && (
+                      <p className="text-xs sm:text-sm text-[#746860] font-medium">
+                        {story.subtitle}
+                      </p>
+                    )}
                   </div>
-                  {story.date && (
-                    <div className="flex items-center space-x-1.5 text-[#948880]">
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>{story.date}</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-1">
-                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#4A413C] group-hover:text-[#BB6C43] transition-colors">
-                    {story.title}
-                  </h3>
-                  {story.subtitle && (
-                    <p className="text-xs sm:text-sm text-[#746860] font-medium">
-                      {story.subtitle}
-                    </p>
-                  )}
-                </div>
+                )}
 
                 <p className="text-xs sm:text-sm text-[#746860] leading-relaxed line-clamp-3">
                   {story.description}
@@ -94,13 +72,10 @@ export const StartupJourneySection: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-xs font-medium pt-3 border-t border-[#DED8D0]">
+                <div className="flex items-center text-xs font-medium pt-3 border-t border-[#DED8D0]">
                   <span className="studio-link text-xs">
                     <span>Inspect Full Chronicle</span>
                     <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
-                  </span>
-                  <span className="font-mono text-[11px] text-[#948880]">
-                    {story.achievement || 'DOCUMENTED'}
                   </span>
                 </div>
               </div>
@@ -124,8 +99,9 @@ export const StartupJourneySection: React.FC = () => {
               >
                 <div className="flex items-start justify-between border-b border-[#DED8D0] pb-4">
                   <div>
-                    <span className="text-xs font-mono text-[#C8906D] font-medium block">{formatPhaseLabel(selectedStory.level)}</span>
-                    <h3 className="text-2xl font-semibold tracking-tight mt-1 text-[#4A413C]">{selectedStory.title}</h3>
+                    <h3 className="text-2xl font-semibold tracking-tight text-[#4A413C]">
+                      {selectedStory.title || selectedStory.subtitle || 'Milestone Dossier'}
+                    </h3>
                   </div>
                   <button 
                     onClick={() => setSelectedStory(null)}
@@ -175,13 +151,6 @@ export const StartupJourneySection: React.FC = () => {
                       <p className="text-xs text-[#746860] leading-relaxed">
                         Maintained technical independence to focus on multi-domain engineering across precision agriculture, creator tools, and real-world industrial software.
                       </p>
-                    </div>
-                  )}
-
-                  {selectedStory.achievement && (
-                    <div className="p-3.5 bg-[#F3EFEA] rounded border border-[#DED8D0] flex items-center space-x-3 text-xs text-[#4A413C] font-medium font-mono">
-                      <Award className="w-4 h-4 text-[#BB6C43] flex-shrink-0" />
-                      <span>MILESTONE: {selectedStory.achievement}</span>
                     </div>
                   )}
                 </div>

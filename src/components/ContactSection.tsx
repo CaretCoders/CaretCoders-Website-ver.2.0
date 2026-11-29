@@ -23,9 +23,6 @@ export const ContactSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="max-w-3xl space-y-2">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
-            05 · Direct Communication
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#4A413C]">
             Get in Touch
           </h2>
@@ -43,10 +40,7 @@ export const ContactSection: React.FC = () => {
             {/* Direct Contact Card */}
             <div className="studio-surface rounded-lg p-6 sm:p-8 space-y-6">
               <div className="border-b border-[#DED8D0] pb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#948880] block">
-                  Studio Channels
-                </span>
-                <h3 className="text-lg font-semibold tracking-tight text-[#4A413C] mt-1">
+                <h3 className="text-lg font-semibold tracking-tight text-[#4A413C]">
                   Contact Information
                 </h3>
               </div>
@@ -127,10 +121,7 @@ export const ContactSection: React.FC = () => {
           {/* Right Column: Direct Message Form (7 cols) */}
           <div className="lg:col-span-7 studio-surface rounded-lg p-6 sm:p-10 space-y-6">
             <div className="border-b border-[#DED8D0] pb-4">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
-                Inquiry Desk
-              </span>
-              <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#4A413C] mt-1">
+              <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#4A413C]">
                 Send a Message
               </h3>
             </div>

@@ -1,6 +1,6 @@
 export type NavigationPage = 'home' | 'blog' | 'careers' | 'docs';
 
-export type HomeSection = 'hero' | 'products' | 'why-us' | 'journey' | 'contact';
+export type HomeSection = 'hero' | 'why-us' | 'journey' | 'contact';
 
 export interface Product {
   id: string;

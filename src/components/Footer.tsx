@@ -63,17 +63,17 @@ export const Footer: React.FC<FooterProps> = ({
             </span>
             <ul className="space-y-2 text-xs text-[#746860]">
               <li>
-                <button onClick={() => handleSec('products')} className="hover:text-[#BB6C43] transition-colors cursor-pointer">
-                  KrishiSetu
+                <button onClick={() => handleSec('hero')} className="hover:text-[#BB6C43] transition-colors cursor-pointer">
+                  Vashudha
                 </button>
               </li>
               <li>
-                <button onClick={() => handleSec('products')} className="hover:text-[#BB6C43] transition-colors cursor-pointer">
+                <button onClick={() => handleSec('hero')} className="hover:text-[#BB6C43] transition-colors cursor-pointer">
                   InkSquirrel
                 </button>
               </li>
               <li>
-                <button onClick={() => handleSec('products')} className="hover:text-[#BB6C43] transition-colors cursor-pointer">
+                <button onClick={() => handleSec('hero')} className="hover:text-[#BB6C43] transition-colors cursor-pointer">
                   DetailMint
                 </button>
               </li>

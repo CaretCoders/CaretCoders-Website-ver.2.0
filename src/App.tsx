@@ -5,7 +5,6 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { ClientStrip } from './components/ClientStrip';
-import { ProductsSection } from './components/ProductsSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 import { StartupJourneySection } from './components/StartupJourneySection';
 import { ContactSection } from './components/ContactSection';
@@ -44,7 +43,7 @@ export default function App() {
     if (currentPage !== 'home') return;
 
     const handleScroll = () => {
-      const sections: HomeSection[] = ['hero', 'products', 'why-us', 'journey', 'contact'];
+      const sections: HomeSection[] = ['hero', 'why-us', 'journey', 'contact'];
       const scrollPos = window.scrollY + 220;
 
       for (const sec of sections) {
@@ -96,9 +95,6 @@ export default function App() {
                 </FlyThroughSection>
                 <FlyThroughSection>
                   <ClientStrip />
-                </FlyThroughSection>
-                <FlyThroughSection>
-                  <ProductsSection />
                 </FlyThroughSection>
                 <FlyThroughSection>
                   <WhyChooseUsSection />

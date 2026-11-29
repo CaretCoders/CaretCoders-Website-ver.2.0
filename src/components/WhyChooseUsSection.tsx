@@ -74,9 +74,6 @@ export const WhyChooseUsSection: React.FC = () => {
         
         {/* Section Header & Manifesto Intro */}
         <div className="max-w-3xl space-y-4">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
-            02 · Operating Philosophy
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#4A413C] leading-[1.12]">
             We Learn by Building. <br className="hidden sm:inline" />
             We Build to Solve.
@@ -142,18 +139,10 @@ export const WhyChooseUsSection: React.FC = () => {
         </div>
 
         {/* Quiet Editorial Manifesto Summary */}
-        <div className="p-8 sm:p-10 rounded-lg bg-white border border-[#DED8D0] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
-          <div className="space-y-1">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
-              PRACTICE STANDARD
-            </span>
-            <p className="text-base sm:text-lg font-medium text-[#4A413C] leading-snug">
-              We don't just write code. We explore, experiment, build, and learn—one real problem at a time.
-            </p>
-          </div>
-          <span className="font-mono text-xs text-[#948880] whitespace-nowrap">
-            EST. CARETSYSTEMS
-          </span>
+        <div className="p-8 sm:p-10 rounded-lg bg-white border border-[#DED8D0] shadow-sm">
+          <p className="text-base sm:text-lg font-medium text-[#4A413C] leading-snug">
+            We don't just write code. We explore, experiment, build, and learn—one real problem at a time.
+          </p>
         </div>
 
       </div>

@@ -88,17 +88,6 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <button
-            onClick={() => handleSectionClick('products')}
-            className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#4A413C] cursor-pointer py-1 ${
-              currentPage === 'home' && activeHomeSection === 'products' 
-                ? 'text-[#4A413C] font-medium border-b-2 border-[#BB6C43]' 
-                : 'border-b-2 border-transparent'
-            }`}
-          >
-            Systems
-          </button>
-
-          <button
             onClick={() => handleSectionClick('why-us')}
             className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#4A413C] cursor-pointer py-1 ${
               currentPage === 'home' && activeHomeSection === 'why-us' 
@@ -184,13 +173,6 @@ export const Header: React.FC<HeaderProps> = ({
               className="text-left py-2 px-2.5 rounded-md hover:bg-[#CCB499]/20 transition-colors flex items-center justify-between text-[#4A413C]"
             >
               <span>Overview</span>
-              <ChevronRight className="w-4 h-4 text-[#948880]" />
-            </button>
-            <button
-              onClick={() => handleSectionClick('products')}
-              className="text-left py-2 px-2.5 rounded-md hover:bg-[#CCB499]/20 transition-colors flex items-center justify-between text-[#4A413C]"
-            >
-              <span>Systems & Architecture</span>
               <ChevronRight className="w-4 h-4 text-[#948880]" />
             </button>
             <button

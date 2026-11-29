@@ -40,21 +40,14 @@ export const ProductsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         
         {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#DED8D0]">
+        <div className="pb-6 border-b border-[#DED8D0]">
           <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
-              01 · Engineering Portfolio
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-[#4A413C]">
               Systems Built with Intent
             </h2>
             <p className="text-sm sm:text-base text-[#746860] leading-relaxed">
               Purpose-built platforms solving systemic operational friction across multi-location commerce, precision agriculture, and creator rights protection.
             </p>
-          </div>
-
-          <div className="text-xs font-mono text-[#948880] self-start md:self-end">
-            <span>{productsData.length} PRODUCTION DEPLOYMENTS</span>
           </div>
         </div>
 
@@ -73,11 +66,6 @@ export const ProductsSection: React.FC = () => {
                     <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#4A413C]">
                       {activeProduct.name}
                     </h3>
-                    <div className="text-xs font-mono text-[#948880] flex items-center gap-1.5 mt-0.5">
-                      <span>{activeProduct.type}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Launched {activeProduct.launchYear}</span>
-                    </div>
                   </div>
                 </div>
 
@@ -129,22 +117,16 @@ export const ProductsSection: React.FC = () => {
 
             {/* Technology Stack Tags */}
             {activeProduct.techStack && (
-              <div className="space-y-2 pt-2 border-t border-[#DED8D0]">
-                <div className="flex items-center justify-between text-xs font-mono text-[#948880]">
-                  <span>CORE STACK COMPOSITION</span>
-                  <div className="text-xs text-[#4A413C]">
-                    {activeProduct.techStack.join(' · ')}
-                  </div>
+              <div className="pt-2 border-t border-[#DED8D0]">
+                <div className="text-xs font-mono text-[#4A413C]">
+                  {activeProduct.techStack.join(' · ')}
                 </div>
               </div>
             )}
 
             {/* Direct Action Link */}
-            <div className="pt-4 border-t border-[#DED8D0] flex items-center justify-between">
-              <span className="text-xs text-[#948880]">
-                Source-verified engineering dossier
-              </span>
-              {activeProduct.url && (
+            {activeProduct.url && (
+              <div className="pt-4 border-t border-[#DED8D0] flex items-center justify-end">
                 <a
                   href={activeProduct.url}
                   target="_blank"
@@ -154,20 +136,12 @@ export const ProductsSection: React.FC = () => {
                   <span>Launch Live Platform</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Systems Ledger Directory (5 cols on lg) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center justify-between px-2 pb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
-                Select System to Inspect
-              </span>
-              <span className="text-xs font-mono text-[#948880]">
-                INDEX 01–{String(productsData.length).padStart(2, '0')}
-              </span>
-            </div>
 
             <div className="space-y-2">
               {productsData.map((product, index) => {
