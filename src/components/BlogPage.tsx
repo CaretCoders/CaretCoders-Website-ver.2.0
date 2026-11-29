@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { loadPublications } from '../utils/contentLoader';
 import { BlogPost } from '../types';
 import { Search, Clock, Calendar, ChevronRight, X, ArrowLeft, BookOpen, Share2, Check, ExternalLink, Link2 } from 'lucide-react';
 import Markdown from 'react-markdown';
+import { FlyThroughSection } from './FlyThroughSection';
 
 export const BlogPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -80,6 +82,7 @@ export const BlogPage: React.FC = () => {
 
         {/* Featured Publication Hero Banner */}
         {selectedCategory === 'All' && !searchQuery && featuredPost && (
+          <FlyThroughSection variant="hero">
           <div
             className="studio-surface rounded-lg p-6 sm:p-10 lg:p-12 space-y-6 group cursor-pointer"
             onClick={() => setSelectedPost(featuredPost)}
@@ -135,9 +138,11 @@ export const BlogPage: React.FC = () => {
               </div>
             </div>
           </div>
+          </FlyThroughSection>
         )}
 
         {/* Publications Grid or Empty State */}
+        <FlyThroughSection variant="terminal">
         {filteredPosts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {filteredPosts.map((post) => (
@@ -212,10 +217,12 @@ export const BlogPage: React.FC = () => {
             </div>
           </div>
         )}
+        </FlyThroughSection>
 
       </div>
 
       {/* Full Paper Reading View Modal */}
+      {typeof document !== 'undefined' && createPortal(
       <AnimatePresence>
         {selectedPost && (
           <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
@@ -345,7 +352,9 @@ export const BlogPage: React.FC = () => {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </div>
   );
 };

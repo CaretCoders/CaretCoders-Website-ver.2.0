@@ -12,6 +12,7 @@ import { ContactSection } from './components/ContactSection';
 import { BlogPage } from './components/BlogPage';
 import { CareersPage } from './components/CareersPage';
 import { ApiDocsPage } from './components/ApiDocsPage';
+import { FlyThroughSection } from './components/FlyThroughSection';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<NavigationPage>('home');
@@ -22,7 +23,8 @@ export default function App() {
     setActiveHomeSection(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const target = (element.closest('[data-fly-stage]') as HTMLElement) || element;
+      target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -43,13 +45,15 @@ export default function App() {
 
     const handleScroll = () => {
       const sections: HomeSection[] = ['hero', 'products', 'why-us', 'journey', 'contact'];
-      const scrollPos = window.scrollY + 200;
+      const scrollPos = window.scrollY + 220;
 
       for (const sec of sections) {
         const el = document.getElementById(sec);
         if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
+          const stage = (el.closest('[data-fly-stage]') as HTMLElement) || el;
+          const rect = stage.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          const height = rect.height;
           if (scrollPos >= top && scrollPos < top + height) {
             setActiveHomeSection(sec);
             break;
@@ -63,7 +67,7 @@ export default function App() {
   }, [currentPage]);
 
   return (
-    <div className="min-h-screen bg-[#EBEFEE] text-[#4A413C] relative overflow-x-hidden antialiased selection:bg-[#CCB499]/40 selection:text-[#4A413C]">
+    <div className="min-h-screen bg-[#EBEFEE] text-[#4A413C] relative overflow-x-clip antialiased selection:bg-[#CCB499]/40 selection:text-[#4A413C]">
       {/* Navigation Header */}
       <Header
         currentPage={currentPage}
@@ -84,15 +88,27 @@ export default function App() {
           >
             {currentPage === 'home' && (
               <>
-                <HeroSection
-                  onNavigatePage={setCurrentPage}
-                  onScrollSection={scrollToHomeSection}
-                />
-                <ClientStrip />
-                <ProductsSection />
-                <WhyChooseUsSection />
-                <StartupJourneySection />
-                <ContactSection />
+                <FlyThroughSection variant="hero">
+                  <HeroSection
+                    onNavigatePage={setCurrentPage}
+                    onScrollSection={scrollToHomeSection}
+                  />
+                </FlyThroughSection>
+                <FlyThroughSection>
+                  <ClientStrip />
+                </FlyThroughSection>
+                <FlyThroughSection>
+                  <ProductsSection />
+                </FlyThroughSection>
+                <FlyThroughSection>
+                  <WhyChooseUsSection />
+                </FlyThroughSection>
+                <FlyThroughSection>
+                  <StartupJourneySection />
+                </FlyThroughSection>
+                <FlyThroughSection variant="terminal">
+                  <ContactSection />
+                </FlyThroughSection>
               </>
             )}
 

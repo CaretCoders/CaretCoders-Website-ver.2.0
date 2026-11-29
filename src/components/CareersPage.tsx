@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { cultureValues, internshipProgramInfo } from '../data/careers';
 import { loadCareers } from '../utils/contentLoader';
 import { JobPosition } from '../types';
 import { MapPin, Briefcase, Clock, ChevronRight, X, Check, Send, Award, Sparkles, Heart } from 'lucide-react';
+import { FlyThroughSection } from './FlyThroughSection';
 
 export const CareersPage: React.FC = () => {
   const jobPositions = loadCareers();
@@ -40,6 +42,7 @@ export const CareersPage: React.FC = () => {
         </div>
 
         {/* Culture & Operating Principles */}
+        <FlyThroughSection>
         <div className="space-y-6">
           <div className="border-b border-[#DED8D0] pb-3 flex items-center justify-between">
             <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
@@ -61,8 +64,10 @@ export const CareersPage: React.FC = () => {
             ))}
           </div>
         </div>
+        </FlyThroughSection>
 
         {/* Open Positions */}
+        <FlyThroughSection>
         <div className="space-y-6">
           <div className="border-b border-[#DED8D0] pb-3 flex items-center justify-between">
             <span className="text-xs font-mono uppercase tracking-wider text-[#948880]">
@@ -116,8 +121,10 @@ export const CareersPage: React.FC = () => {
             ))}
           </div>
         </div>
+        </FlyThroughSection>
 
         {/* Engineering Fellowship Banner */}
+        <FlyThroughSection variant="terminal">
         <div className="studio-surface rounded-md p-8 sm:p-10 space-y-6">
           <div className="flex items-center space-x-2 text-xs font-mono text-[#948880]">
             <span className="font-semibold text-[#4A413C]">ANNUAL FELLOWSHIP</span>
@@ -145,10 +152,12 @@ export const CareersPage: React.FC = () => {
             ))}
           </div>
         </div>
+        </FlyThroughSection>
 
       </div>
 
       {/* Job Details & Application Modal */}
+      {typeof document !== 'undefined' && createPortal(
       <AnimatePresence>
         {selectedJob && (
           <div className="fixed inset-0 z-50 bg-[#4A413C]/40 backdrop-blur-sm flex items-center justify-center p-4">
@@ -281,7 +290,9 @@ export const CareersPage: React.FC = () => {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </div>
   );
 };
